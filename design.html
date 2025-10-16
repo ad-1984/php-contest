@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PHP 8.5 Release Page</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/php.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -30,31 +33,31 @@
         html {
             scroll-behavior: smooth;
         }
+
+        /* Custom Highlight.js theme to match original color scheme */
+        .hljs {
+            background: transparent !important;
+        }
         
-        /* Custom styles for code highlighting */
-        .code-kw { color: #8b5cf6; } /* purple-500 */
-        .dark .code-kw { color: #a78bfa; } /* purple-400 */
-        
-        .code-str { color: #10b981; } /* green-500 */
-        .dark .code-str { color: #34d399; } /* green-400 */
-        
-        .code-cmt { color: #6b7280; } /* gray-500 */
-        .dark .code-cmt { color: #9ca3af; } /* gray-400 */
-        
-        .code-type { color: #0ea5e9; } /* sky-500 */
-        .dark .code-type { color: #38bdf8; } /* sky-400 */
-        
-        .code-fn { color: #2563eb; } /* blue-600 */
-        .dark .code-fn { color: #60a5fa; } /* blue-400 */
-        
-        .code-var { color: #f97316; } /* orange-500 */
-        .dark .code-var { color: #fb923c; } /* orange-400 */
-        
-        .code-num { color: #0d9488; } /* teal-600 */
-        .dark .code-num { color: #14b8a6; } /* teal-500 */
-        
-        .code-attr { color: #eab308; } /* yellow-500 */
-        .dark .code-attr { color: #facc15; } /* yellow-400 */
+        /* Light Mode Colors */
+        .hljs-keyword { color: #8b5cf6; }
+        .hljs-string { color: #10b981; }
+        .hljs-comment { color: #6b7280; }
+        .hljs-title.class_, .hljs-type { color: #0ea5e9; }
+        .hljs-title.function_ { color: #2563eb; }
+        .hljs-variable { color: #f97316; }
+        .hljs-number { color: #0d9488; }
+        .hljs-meta, .hljs-attribute { color: #eab308; }
+
+        /* Dark Mode Colors */
+        .dark .hljs-keyword { color: #a78bfa; }
+        .dark .hljs-string { color: #34d399; }
+        .dark .hljs-comment { color: #9ca3af; }
+        .dark .hljs-title.class_, .dark .hljs-type { color: #38bdf8; }
+        .dark .hljs-title.function_ { color: #60a5fa; }
+        .dark .hljs-variable { color: #fb923c; }
+        .dark .hljs-number { color: #14b8a6; }
+        .dark .hljs-meta, .dark .hljs-attribute { color: #facc15; }
         
         /* Timeline styles */
         .timeline-node:not(:last-child)::after {
@@ -95,13 +98,11 @@
         }
     </style>
 </head>
-<body class="bg-white dark:bg-gray-900">
-    <!-- Header -->
+<body class="bg-white dark:bg-gray-900 overflow-x-hidden">
     <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
         <div class="container mx-auto px-6 h-20 flex justify-between items-center">
             <div class="flex items-center">
                 <a href="#" aria-label="PHP 8.5 Homepage">
-                    <!-- PHP 8.5 Official Logo -->
                     <svg width="160" height="46" viewBox="0 0 467 133" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-10 w-auto php-logo" aria-label="PHP 8.5 Logo" role="img">
                         <defs>
                             <linearGradient id="purpleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -139,11 +140,9 @@
                     </div>
                 </div>
                 <button id="themeToggle" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900 focus:ring-php-purple" aria-label="Toggle theme">
-                    <!-- Sun icon (shown in dark mode) -->
                     <svg id="sunIcon" class="w-6 h-6 hidden dark:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
-                    <!-- Moon icon (shown in light mode) -->
                     <svg id="moonIcon" class="w-6 h-6 block dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
@@ -152,14 +151,11 @@
         </div>
     </header>
 
-    <!-- Main Content -->
     <main>
-        <!-- Hero Section -->
         <section class="relative text-center py-24 md:py-32 lg:py-40 bg-white dark:bg-gray-900 overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-r from-php-purple to-php-blue opacity-10 dark:opacity-20 transform -skew-y-3"></div>
             <div class="container mx-auto px-6 relative">
                 <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight flex flex-col items-center">
-                    <!-- PHP 8.5 Official Logo for Hero Section -->
                     <svg width="300" height="80" viewBox="0 0 467 133" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-20 w-auto php-logo" aria-label="PHP 8.5 Logo" role="img">
                         <defs>
                             <linearGradient id="purpleGradientHero" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -190,7 +186,6 @@
             </div>
         </section>
 
-        <!-- Features Section -->
         <section id="features" class="py-20 bg-gray-50 dark:bg-gray-900">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
@@ -199,7 +194,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-                    <!-- Feature Card 1 -->
                     <a href="#feature-clone-with" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center mb-4">
                             <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
@@ -212,7 +206,6 @@
                         <p class="text-gray-600 dark:text-gray-300">Support for modifying properties while cloning objects with a more concise syntax.</p>
                     </a>
 
-                    <!-- Feature Card 2 -->
                     <a href="#feature-pipe-operator" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center mb-4">
                             <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
@@ -225,7 +218,6 @@
                         <p class="text-gray-600 dark:text-gray-300">The Pipe operator provides a more readable way to chain function calls by passing the result of one expression as the first argument to the next function.</p>
                     </a>
 
-                    <!-- Feature Card 3 -->
                     <a href="#feature-nodiscard" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center mb-4">
                             <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
@@ -238,7 +230,6 @@
                         <p class="text-gray-600 dark:text-gray-300">The #[\NoDiscard] attribute ensures that the return value of a function is either used or intentionally ignored, helping prevent bugs where return values are accidentally ignored.</p>
                     </a>
 
-                    <!-- Feature Card 4 -->
                     <a href="#feature-uri-extension" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center mb-4">
                             <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
@@ -251,7 +242,6 @@
                         <p class="text-gray-600 dark:text-gray-300">RFC 3986 and WHATWG URL compliant API with new classes like Uri\Rfc3986\Uri and Uri\WhatWg\Url.</p>
                     </a>
 
-                    <!-- Feature Card 5 -->
                     <a href="#feature-array-functions" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center mb-4">
                             <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
@@ -264,7 +254,6 @@
                         <p class="text-gray-600 dark:text-gray-300">Simplified array element retrieval with new built-in functions for common operations.</p>
                     </a>
 
-                    <!-- Feature Card 6 -->
                     <a href="#feature-additional" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
                         <div class="flex items-center mb-4">
                             <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
@@ -279,7 +268,6 @@
                 </div>
 
                 <div class="space-y-24">
-                    <!-- Feature 1: Clone With -->
                     <div id="feature-clone-with" class="max-w-4xl mx-auto">
                         <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
                             Clone With
@@ -288,11 +276,10 @@
                             <p>It is now possible to update properties during object cloning by passing an associative array with the updated values to the <code>clone()</code> function. This enables straight-forward support of the "with-er" pattern for <code>readonly</code> classes.</p>
                             
                             <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- Before -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="before-clone-with" aria-label="Copy code for Before PHP 8.5">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for Before PHP 8.5">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -301,32 +288,31 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
-        <span class="code-kw">public</span> <span class="code-type">string</span> <span class="code-var">$version</span> = <span class="code-str">'PHP 8.4'</span>,
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">final readonly class PhpVersion {
+    public function __construct(
+        public string $version = 'PHP 8.4',
     ) {}
 
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">withVersion</span>(<span class="code-type">string</span> <span class="code-var">$version</span>): <span class="code-kw">self</span>
+    public function withVersion(string $version): self
     {
-        <span class="code-var">$newObject</span> = <span class="code-kw">clone</span> <span class="code-var">$this</span>;
-        <span class="code-var">$newObject</span>-><span class="code-var">version</span> = <span class="code-var">$version</span>;
-        <span class="code-kw">return</span> <span class="code-var">$newObject</span>;
+        $newObject = clone $this;
+        $newObject->version = $version;
+        return $newObject;
     }
 }
 
-<span class="code-var">$version</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>();
-<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-var">version</span>);
-<span class="code-cmt">// string(7) "PHP 8.4"</span>
+$version = new PhpVersion();
+var_dump($version->version);
+// string(7) "PHP 8.4"
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-fn">withVersion</span>(<span class="code-str">'PHP 8.5'</span>)-><span class="code-var">version</span>);
-<span class="code-cmt">// Fatal error: Uncaught Error: Cannot modify readonly property PhpVersion::$version</span></code></pre>
+var_dump($version->withVersion('PHP 8.5')->version);
+// Fatal error: Uncaught Error: Cannot modify readonly property PhpVersion::$version</code></pre>
                                 </div>
                                 
-                                <!-- After -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="after-clone-with" aria-label="Copy code for PHP 8.5+">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for PHP 8.5+">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -335,34 +321,33 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre id="after-clone-with" class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
-        <span class="code-kw">public</span> <span class="code-type">string</span> <span class="code-var">$version</span> = <span class="code-str">'PHP 8.4'</span>,
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">final readonly class PhpVersion {
+    public function __construct(
+        public string $version = 'PHP 8.4',
     ) {}
 
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">withVersion</span>(<span class="code-type">string</span> <span class="code-var">$version</span>): <span class="code-kw">self</span>
+    public function withVersion(string $version): self
     {
-        <span class="code-kw">return</span> <span class="code-kw">clone</span>(<span class="code-var">$this</span>, [
-            <span class="code-str">'version'</span> => <span class="code-var">$version</span>,
+        return clone($this, [
+            'version' => $version,
         ]);
     }
 }
 
-<span class="code-var">$version</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>();
-<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-var">version</span>);
-<span class="code-cmt">// string(7) "PHP 8.4"</span>
+$version = new PhpVersion();
+var_dump($version->version);
+// string(7) "PHP 8.4"
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-fn">withVersion</span>(<span class="code-str">'PHP 8.5'</span>)-><span class="code-var">version</span>);
-<span class="code-cmt">// string(7) "PHP 8.5"</span>
+var_dump($version->withVersion('PHP 8.5')->version);
+// string(7) "PHP 8.5"
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-var">version</span>);
-<span class="code-cmt">// string(7) "PHP 8.4"</span></code></pre>
+var_dump($version->version);
+// string(7) "PHP 8.4"</code></pre>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Feature 2: Pipe Operator -->
                     <div id="feature-pipe-operator" class="max-w-4xl mx-auto">
                         <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
                             Pipe Operator
@@ -371,11 +356,10 @@
                             <p>The Pipe operator provides a more readable way to chain function calls by passing the result of one expression as the first argument to the next function.</p>
                             
                             <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- Before -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$input = ' Some kind of string. ';$output = strtolower(    str_replace(['.', '/', '…'], '',        str_replace(' ', '-',            trim($input)        )    ));var_dump($output);// string(19) \"some-kind-of-string\"" aria-label="Copy code for Before PHP 8.5">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for Before PHP 8.5">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -384,25 +368,24 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$input</span> = <span class="code-str">' Some kind of string. '</span>;
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">$input = ' Some kind of string. ';
 
-<span class="code-var">$output</span> = <span class="code-fn">strtolower</span>(
-    <span class="code-fn">str_replace</span>([<span class="code-str">'.'</span>, <span class="code-str">'/'</span>, <span class="code-str">'…'</span>], <span class="code-str">''</span>,
-        <span class="code-fn">str_replace</span>(<span class="code-str">' '</span>, <span class="code-str">'-'</span>,
-            <span class="code-fn">trim</span>(<span class="code-var">$input</span>)
+$output = strtolower(
+    str_replace(['.', '/', '…'], '',
+        str_replace(' ', '-',
+            trim($input)
         )
     )
 );
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$output</span>);
-<span class="code-cmt">// string(19) "some-kind-of-string"</span></code></pre>
+var_dump($output);
+// string(19) "some-kind-of-string"</code></pre>
                                 </div>
                                 
-                                <!-- After -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$input = ' Some kind of string. ';$output = $input    |> trim(...)    |> (fn($string) => str_replace(' ', '-', $string))    |> (fn($string) => str_replace(['.', '/', '…'], '', $string))    |> strtolower(...);var_dump($output);// string(19) \"some-kind-of-string\"" aria-label="Copy code for PHP 8.5+">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for PHP 8.5+">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -411,22 +394,21 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$input</span> = <span class="code-str">' Some kind of string. '</span>;
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">$input = ' Some kind of string. ';
 
-<span class="code-var">$output</span> = <span class="code-var">$input</span>
-    |> <span class="code-fn">trim</span>(...)
-    |> (<span class="code-kw">fn</span>(<span class="code-var">$string</span>) => <span class="code-fn">str_replace</span>(<span class="code-str">' '</span>, <span class="code-str">'-'</span>, <span class="code-var">$string</span>))
-    |> (<span class="code-kw">fn</span>(<span class="code-var">$string</span>) => <span class="code-fn">str_replace</span>([<span class="code-str">'.'</span>, <span class="code-str">'/'</span>, <span class="code-str">'…'</span>], <span class="code-str">''</span>, <span class="code-var">$string</span>))
-    |> <span class="code-fn">strtolower</span>(...);
+$output = $input
+    |> trim(...)
+    |> (fn($string) => str_replace(' ', '-', $string))
+    |> (fn($string) => str_replace(['.', '/', '…'], '', $string))
+    |> strtolower(...);
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$output</span>);
-<span class="code-cmt">// string(19) "some-kind-of-string"</span></code></pre>
+var_dump($output);
+// string(19) "some-kind-of-string"</code></pre>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Feature 3: Readonly properties enhancements -->
                     <div id="feature-nodiscard" class="max-w-4xl mx-auto">
                         <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
                             #[\NoDiscard] Attribute
@@ -435,11 +417,10 @@
                             <p>By adding the #[\NoDiscard] attribute to a function, PHP will check whether the returned value is consumed and emit a warning if it is not. This allows to improve the safety of APIs where the returned value is important, but where it is easy to forget using the return value by accident.</p>
                             
                             <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- Before -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="function getPhpVersion(): string{    return 'PHP 8.4';}getPhpVersion(); // No Errors" aria-label="Copy code for Before PHP 8.5">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for Before PHP 8.5">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -448,19 +429,18 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">function</span> <span class="code-fn">getPhpVersion</span>(): <span class="code-type">string</span>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">function getPhpVersion(): string
 {
-    <span class="code-kw">return</span> <span class="code-str">'PHP 8.4'</span>;
+    return 'PHP 8.4';
 }
 
-<span class="code-fn">getPhpVersion</span>(); <span class="code-cmt">// No Errors</span></code></pre>
+getPhpVersion(); // No Errors</code></pre>
                                 </div>
                                 
-                                <!-- After -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="#[\NoDiscard]function getPhpVersion(): string{    return 'PHP 8.5';}getPhpVersion();// Warning: The return value of function getPhpVersion() should either be used or intentionally ignored by casting it as (void)" aria-label="Copy code for PHP 8.5+">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for PHP 8.5+">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -469,20 +449,19 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-attr">#[\NoDiscard]</span>
-<span class="code-kw">function</span> <span class="code-fn">getPhpVersion</span>(): <span class="code-type">string</span>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">#[\NoDiscard]
+function getPhpVersion(): string
 {
-    <span class="code-kw">return</span> <span class="code-str">'PHP 8.5'</span>;
+    return 'PHP 8.5';
 }
 
-<span class="code-fn">getPhpVersion</span>();
-<span class="code-cmt">// Warning: The return value of function getPhpVersion() should either be used or intentionally ignored by casting it as (void)</span></code></pre>
+getPhpVersion();
+// Warning: The return value of function getPhpVersion() should either be used or intentionally ignored by casting it as (void)</code></pre>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Feature 4: #[Override] attribute -->
                     <div id="feature-uri-extension" class="max-w-4xl mx-auto">
                         <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
                             New URI Extension
@@ -491,11 +470,10 @@
                             <p>As an always-available part of PHP's standard library the new URI extension provides APIs to parse and modify URIs and URLs according to the RFC 3986 and the WHATWG URL standards.</p>
                             
                             <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- Before -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$components = parse_url(\"https://php.net/releases/8.5/en.php\");var_dump($components['host']);// string(7) \"php.net\"" aria-label="Copy code for Before PHP 8.5">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for Before PHP 8.5">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -504,16 +482,15 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$components</span> = <span class="code-fn">parse_url</span>(<span class="code-str">"https://php.net/releases/8.5/en.php"</span>);
-<span class="code-fn">var_dump</span>(<span class="code-var">$components</span>[<span class="code-str">'host'</span>]);
-<span class="code-cmt">// string(7) "php.net"</span></code></pre>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">$components = parse_url("https://php.net/releases/8.5/en.php");
+var_dump($components['host']);
+// string(7) "php.net"</code></pre>
                                 </div>
                                 
-                                <!-- After -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="use Uri\Rfc3986\Uri;$uri = new Uri(\"https://php.net/releases/8.5/en.php\");var_dump($uri-&gt;getHost());// string(7) \"php.net\"" aria-label="Copy code for PHP 8.5+">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for PHP 8.5+">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -522,17 +499,16 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">use</span> <span class="code-type">Uri\Rfc3986\Uri</span>;
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">use Uri\Rfc3986\Uri;
 
-<span class="code-var">$uri</span> = <span class="code-kw">new</span> <span class="code-type">Uri</span>(<span class="code-str">"https://php.net/releases/8.5/en.php"</span>);
-<span class="code-fn">var_dump</span>(<span class="code-var">$uri</span>-><span class="code-fn">getHost</span>());
-<span class="code-cmt">// string(7) "php.net"</span></code></pre>
+$uri = new Uri("https://php.net/releases/8.5/en.php");
+var_dump($uri->getHost());
+// string(7) "php.net"</code></pre>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Feature 5: New array_first() and array_last() functions -->
                     <div id="feature-array-functions" class="max-w-4xl mx-auto">
                         <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
                             New array_first() and array_last() functions
@@ -541,11 +517,10 @@
                             <p>Simplified array element retrieval with new built-in functions for common operations.</p>
                             
                             <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- Before -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$php = [    'php-82' => ['state' => 'security', 'branch' => 'PHP-8.2'],    'php-83' => ['state' => 'active', 'branch' => 'PHP-8.3'],    'php-84' => ['state' => 'active', 'branch' => 'PHP-8.4'],    'php-85' => ['state' => 'upcoming', 'branch' => 'PHP-8.5'],];$upcomingRelease = null;foreach ($php as $key => $version) {    if ($version['state'] === 'upcoming') {        $upcomingRelease = $version;        break;    }}var_dump($upcomingRelease);" aria-label="Copy code for Before PHP 8.5">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for Before PHP 8.5">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -554,29 +529,28 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$php</span> = [
-    <span class="code-str">'php-82'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'security'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.2'</span>],
-    <span class="code-str">'php-83'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.3'</span>],
-    <span class="code-str">'php-84'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.4'</span>],
-    <span class="code-str">'php-85'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'upcoming'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.5'</span>],
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">$php = [
+    'php-82' => ['state' => 'security', 'branch' => 'PHP-8.2'],
+    'php-83' => ['state' => 'active', 'branch' => 'PHP-8.3'],
+    'php-84' => ['state' => 'active', 'branch' => 'PHP-8.4'],
+    'php-85' => ['state' => 'upcoming', 'branch' => 'PHP-8.5'],
 ];
 
-<span class="code-var">$upcomingRelease</span> = <span class="code-kw">null</span>;
-<span class="code-kw">foreach</span> (<span class="code-var">$php</span> <span class="code-kw">as</span> <span class="code-var">$key</span> => <span class="code-var">$version</span>) {
-    <span class="code-kw">if</span> (<span class="code-var">$version</span>[<span class="code-str">'state'</span>] === <span class="code-str">'upcoming'</span>) {
-        <span class="code-var">$upcomingRelease</span> = <span class="code-var">$version</span>;
-        <span class="code-kw">break</span>;
+$upcomingRelease = null;
+foreach ($php as $key => $version) {
+    if ($version['state'] === 'upcoming') {
+        $upcomingRelease = $version;
+        break;
     }
 }
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$upcomingRelease</span>);</code></pre>
+var_dump($upcomingRelease);</code></pre>
                                 </div>
                                 
-                                <!-- After -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$php = [    'php-82' => ['state' => 'security', 'branch' => 'PHP-8.2'],    'php-83' => ['state' => 'active', 'branch' => 'PHP-8.3'],    'php-84' => ['state' => 'active', 'branch' => 'PHP-8.4'],    'php-85' => ['state' => 'upcoming', 'branch' => 'PHP-8.5'],];$upcomingRelease = array_first(    array_filter(        $php,        static fn($version) => $version['state'] === 'upcoming'    ));var_dump($upcomingRelease);" aria-label="Copy code for PHP 8.5+">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for PHP 8.5+">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -585,26 +559,25 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$php</span> = [
-    <span class="code-str">'php-82'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'security'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.2'</span>],
-    <span class="code-str">'php-83'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.3'</span>],
-    <span class="code-str">'php-84'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.4'</span>],
-    <span class="code-str">'php-85'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'upcoming'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.5'</span>],
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">$php = [
+    'php-82' => ['state' => 'security', 'branch' => 'PHP-8.2'],
+    'php-83' => ['state' => 'active', 'branch' => 'PHP-8.3'],
+    'php-84' => ['state' => 'active', 'branch' => 'PHP-8.4'],
+    'php-85' => ['state' => 'upcoming', 'branch' => 'PHP-8.5'],
 ];
 
-<span class="code-var">$upcomingRelease</span> = <span class="code-fn">array_first</span>(
-    <span class="code-fn">array_filter</span>(
-        <span class="code-var">$php</span>,
-        <span class="code-kw">static</span> <span class="code-kw">fn</span>(<span class="code-var">$version</span>) => <span class="code-var">$version</span>[<span class="code-str">'state'</span>] === <span class="code-str">'upcoming'</span>
+$upcomingRelease = array_first(
+    array_filter(
+        $php,
+        static fn($version) => $version['state'] === 'upcoming'
     ));
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$upcomingRelease</span>);</code></pre>
+var_dump($upcomingRelease);</code></pre>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Feature 6: Closures and First Class Callables in Constant Expressions -->
                     <div id="feature-additional" class="max-w-4xl mx-auto">
                         <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
                             Closures and First Class Callables in Constant Expressions
@@ -613,11 +586,10 @@
                             <p>PHP 8.5 allows using closures and first-class callables in constant expressions, enabling more powerful and flexible constant definitions.</p>
                             
                             <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- Before -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="final class CalculatorTest extends \PHPUnit\Framework\TestCase{    #[DataProvider('subtractionProvider')]    public function testSubtraction(        int $minuend,        int $subtrahend,        int $result    ): void    {        $this->assertSame(            $result,            Calculator::subtract($minuend, $subtrahend)        );    }    public static function subtractionProvider(): iterable    {        for ($i = -10; $i <= 10; $i++) {            yield [$i, $i, 0];            yield [$i, 0, $i];            yield [0, $i, -$i];        }    }}" aria-label="Copy code for Before PHP 8.5">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for Before PHP 8.5">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -626,37 +598,36 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">class</span> <span class="code-type">CalculatorTest</span> <span class="code-kw">extends</span> <span class="code-type">\PHPUnit\Framework\TestCase</span>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">final class CalculatorTest extends \PHPUnit\Framework\TestCase
 {
-    <span class="code-attr">#[DataProvider</span>(<span class="code-str">'subtractionProvider'</span>)<span class="code-attr">]</span>
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">testSubtraction</span>(
-        <span class="code-type">int</span> <span class="code-var">$minuend</span>,
-        <span class="code-type">int</span> <span class="code-var">$subtrahend</span>,
-        <span class="code-type">int</span> <span class="code-var">$result</span>
-    ): <span class="code-kw">void</span>
+    #[DataProvider('subtractionProvider')]
+    public function testSubtraction(
+        int $minuend,
+        int $subtrahend,
+        int $result
+    ): void
     {
-        <span class="code-var">$this</span>-><span class="code-fn">assertSame</span>(
-            <span class="code-var">$result</span>,
-            <span class="code-type">Calculator</span>::<span class="code-fn">subtract</span>(<span class="code-var">$minuend</span>, <span class="code-var">$subtrahend</span>)
+        $this->assertSame(
+            $result,
+            Calculator::subtract($minuend, $subtrahend)
         );
     }
 
-    <span class="code-kw">public</span> <span class="code-kw">static</span> <span class="code-kw">function</span> <span class="code-fn">subtractionProvider</span>(): <span class="code-type">iterable</span>
+    public static function subtractionProvider(): iterable
     {
-        <span class="code-kw">for</span> (<span class="code-var">$i</span> = -10; <span class="code-var">$i</span> <= 10; <span class="code-var">$i</span>++) {
-            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, <span class="code-var">$i</span>, 0];
-            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, 0, <span class="code-var">$i</span>];
-            <span class="code-kw">yield</span> [0, <span class="code-var">$i</span>, -<span class="code-var">$i</span>];
+        for ($i = -10; $i <= 10; $i++) {
+            yield [$i, $i, 0];
+            yield [$i, 0, $i];
+            yield [0, $i, -$i];
         }
     }
 }</code></pre>
                                 </div>
                                 
-                                <!-- After -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="final class CalculatorTest{    #[Test\CaseGenerator(static function (): iterable    {        for ($i = -10; $i <= 10; $i++) {            yield [$i, $i, 0];            yield [$i, 0, $i];            yield [0, $i, -$i];        }    })]    public function testSubtraction(        int $minuend,        int $subtrahend,        int $result    )    {        \assert(            Calculator::subtract($minuend, $subtrahend) === $result        );    }}" aria-label="Copy code for PHP 8.5+">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for PHP 8.5+">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -665,24 +636,24 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">class</span> <span class="code-type">CalculatorTest</span>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">final class CalculatorTest
 {
-    <span class="code-attr">#[Test\CaseGenerator</span>(<span class="code-kw">static</span> <span class="code-kw">function</span> (): <span class="code-type">iterable</span>
+    #[Test\CaseGenerator(static function (): iterable
     {
-        <span class="code-kw">for</span> (<span class="code-var">$i</span> = -10; <span class="code-var">$i</span> <= 10; <span class="code-var">$i</span>++) {
-            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, <span class="code-var">$i</span>, 0];
-            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, 0, <span class="code-var">$i</span>];
-            <span class="code-kw">yield</span> [0, <span class="code-var">$i</span>, -<span class="code-var">$i</span>];
+        for ($i = -10; $i <= 10; $i++) {
+            yield [$i, $i, 0];
+            yield [$i, 0, $i];
+            yield [0, $i, -$i];
         }
-    })<span class="code-attr">]</span>
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">testSubtraction</span>(
-        <span class="code-type">int</span> <span class="code-var">$minuend</span>,
-        <span class="code-type">int</span> <span class="code-var">$subtrahend</span>,
-        <span class="code-type">int</span> <span class="code-var">$result</span>
+    })]
+    public function testSubtraction(
+        int $minuend,
+        int $subtrahend,
+        int $result
     )
     {
-        <span class="code-fn">\assert</span>(
-            <span class="code-type">Calculator</span>::<span class="code-fn">subtract</span>(<span class="code-var">$minuend</span>, <span class="code-var">$subtrahend</span>) === <span class="code-var">$result</span>
+        \assert(
+            Calculator::subtract($minuend, $subtrahend) === $result
         );
     }
 }</code></pre>
@@ -691,7 +662,6 @@
                         </div>
                     </div>
 
-                    <!-- Feature 7: Persistent cURL Share Handles -->
                     <div id="feature-curl" class="max-w-4xl mx-auto">
                         <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
                             Persistent cURL Share Handles
@@ -700,11 +670,10 @@
                             <p>New CurlSharePersistentHandle class, curl_multi_get_handles(), curl_share_init_persistent() functions are available.</p>
                             
                             <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                <!-- Before -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="before-clone-with" aria-label="Copy code for Before PHP 8.5">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for Before PHP 8.5">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -713,22 +682,21 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre id="before-clone-with" class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
-        <span class="code-kw">public</span> <span class="code-kw">readonly</span> <span class="code-type">string</span> <span class="code-var">$version</span>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">final readonly class PhpVersion {
+    public function __construct(
+        public readonly string $version
     ) {}
 }
 
-<span class="code-var">$php</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>(<span class="code-str">'8.5'</span>);
+$php = new PhpVersion('8.5');
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$php</span>);</code></pre>
+var_dump($php);</code></pre>
                                 </div>
                                 
-                                <!-- After -->
                                 <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
                                     <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
                                         <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
-                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="after-clone-with" aria-label="Copy code for PHP 8.5+">
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" aria-label="Copy code for PHP 8.5+">
                                             <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                             </svg>
@@ -737,15 +705,15 @@
                                             </svg>
                                         </button>
                                     </div>
-                                    <pre id="after-clone-with" class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
-    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
-        <span class="code-kw">public</span> <span class="code-kw">readonly</span> <span class="code-type">string</span> <span class="code-var">$version</span>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono language-php">final readonly class PhpVersion {
+    public function __construct(
+        public readonly string $version
     ) {}
 }
 
-<span class="code-var">$php</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>(<span class="code-str">'8.5'</span>);
+$php = new PhpVersion('8.5');
 
-<span class="code-fn">var_dump</span>(<span class="code-var">$php</span>);</code></pre>
+var_dump($php);</code></pre>
                                 </div>
                             </div>
                         </div>
@@ -754,7 +722,6 @@
             </div>
         </section>
 
-        <!-- New Classes, Interfaces, and Functions -->
         <section id="new-classes" class="py-20 bg-white dark:bg-gray-900">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
@@ -764,7 +731,6 @@
                 
                 <div class="max-w-5xl mx-auto">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Card 1 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -779,7 +745,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 2 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -794,7 +759,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 3 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -809,7 +773,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 4 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -824,7 +787,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 5 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -839,7 +801,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 6 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -854,7 +815,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 7 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -869,7 +829,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 8 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -884,7 +843,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 9 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -899,7 +857,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 10 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -914,7 +871,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 11 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -929,7 +885,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 12 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -944,7 +899,6 @@
                             </div>
                         </div>
 
-                        <!-- Card 13 -->
                         <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow md:col-span-2">
                             <div class="flex items-start">
                                 <div class="flex-shrink-0">
@@ -963,7 +917,6 @@
             </div>
         </section>
 
-        <!-- Deprecations Section -->
         <section id="deprecations" class="py-20 bg-gray-100 dark:bg-gray-800">
             <div class="container mx-auto px-6">
                 <h2 class="text-4xl font-bold text-center mb-2 text-php-purple-dark dark:text-php-purple">Deprecations & Changes</h2>
@@ -972,16 +925,9 @@
                 </p>
 
 
-                <!-- Card 13 
-                <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow md:col-span-2">
-                    <h3 class="text-xl font-semibold text-php-blue dark:text-gray-100 mb-2">Reflection Methods</h3>
-                    <p class="text-gray-700 dark:text-gray-300">New <code class="text-php-purple-dark dark:text-php-purple">ReflectionConstant::getFileName()</code>, <code class="text-php-purple-dark dark:text-php-purple">getExtension()</code>, <code class="text-php-purple-dark dark:text-php-purple">getExtensionName()</code>, <code class="text-php-purple-dark dark:text-php-purple">getAttributes()</code>, and <code class="text-php-purple-dark dark:text-php-purple">ReflectionProperty::getMangledName()</code></p>
                 </div>
-                -->
-            </div>
         </section>
 
-        <!-- Roadmap Section -->
         <section id="roadmap" class="py-20 bg-white dark:bg-gray-900">
             <div class="container mx-auto px-6">
                 <h2 class="text-4xl font-bold text-center mb-2 text-php-purple-dark dark:text-php-purple">Roadmap</h2>
@@ -990,7 +936,6 @@
                 </p>
                 <div class="max-w-2xl mx-auto">
                     <div class="space-y-8">
-                        <!-- PHP 8.3 -->
                         <div class="relative timeline-node">
                             <div class="flex items-center">
                                 <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-gray-400 dark:bg-gray-600">
@@ -1006,7 +951,6 @@
                             </div>
                         </div>
                         
-                        <!-- PHP 8.4 -->
                         <div class="relative timeline-node">
                             <div class="flex items-center">
                                 <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-gray-400 dark:bg-gray-600">
@@ -1022,7 +966,6 @@
                             </div>
                         </div>
                         
-                        <!-- PHP 8.5 -->
                         <div class="relative timeline-node">
                             <div class="flex items-center">
                                 <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-php-purple">
@@ -1038,7 +981,6 @@
                             </div>
                         </div>
                         
-                        <!-- PHP 9.0 -->
                         <div class="relative timeline-node">
                             <div class="flex items-center">
                                 <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-gray-400 dark:bg-gray-600">
@@ -1062,14 +1004,11 @@
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="bg-gray-800 dark:bg-black text-gray-300 pt-16 pb-8">
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-                <!-- About Section -->
                 <div class="flex flex-col">
                     <div class="flex items-center mb-4">
-                <!-- PHP 8.5 Official Logo -->
                 <svg width="160" height="46" viewBox="0 0 467 133" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-10 w-auto php-logo" aria-label="PHP 8.5 Logo" role="img">
                     <defs>
                         <linearGradient id="purpleGradientFooter" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -1092,7 +1031,6 @@
                     </p>
                 </div>
 
-                <!-- Quick Links -->
                 <div>
                     <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
                     <ul class="space-y-2">
@@ -1103,7 +1041,6 @@
                     </ul>
                 </div>
 
-                <!-- Resources -->
                 <div>
                     <h3 class="text-lg font-semibold text-white mb-4">Resources</h3>
                     <ul class="space-y-2">
@@ -1114,7 +1051,6 @@
                     </ul>
                 </div>
 
-                <!-- Community -->
                 <div>
                     <h3 class="text-lg font-semibold text-white mb-4">Community</h3>
                     <ul class="space-y-2">
@@ -1131,13 +1067,11 @@
                     Copyright &copy; <span id="currentYear">2025</span> The PHP Group. All rights reserved.
                 </p>
                 <div class="flex space-x-4 mt-4 md:mt-0">
-                     <!-- Placeholder for social icons -->
-                </div>
+                     </div>
             </div>
         </div>
     </footer>
 
-    <!-- Scroll to Top Button -->
     <button id="scrollToTop" class="fixed bottom-8 right-8 bg-php-purple hover:bg-php-purple-dark text-white p-3 rounded-full shadow-lg transition-opacity duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 dark:focus:ring-offset-gray-900 focus:ring-php-purple-dark hidden" aria-label="Scroll to top">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
@@ -1224,28 +1158,31 @@
             });
         });
         
-        // Copy button functionality
+        // Copy button functionality (refactored)
         document.querySelectorAll('.copy-btn').forEach(button => {
-            button.addEventListener('click', () => {
-                const targetId = button.getAttribute('data-target');
-                const targetElement = document.getElementById(targetId);
-                const code = targetElement.textContent;
-                const copyIcon = button.querySelector('.copy-icon');
-                const checkIcon = button.querySelector('.check-icon');
+            button.addEventListener('click', (event) => {
+                const buttonEl = event.currentTarget;
+                const codeBlockContainer = buttonEl.closest('.relative.group');
+                const codeElement = codeBlockContainer.querySelector('code');
                 
-                navigator.clipboard.writeText(code).then(() => {
-                    // Show check icon
-                    copyIcon.classList.add('hidden');
-                    checkIcon.classList.remove('hidden');
-                    
-                    // Reset after 2 seconds
-                    setTimeout(() => {
-                        copyIcon.classList.remove('hidden');
-                        checkIcon.classList.add('hidden');
-                    }, 2000);
-                });
+                if (codeElement) {
+                    const code = codeElement.textContent;
+                    const copyIcon = buttonEl.querySelector('.copy-icon');
+                    const checkIcon = buttonEl.querySelector('.check-icon');
+
+                    navigator.clipboard.writeText(code).then(() => {
+                        copyIcon.classList.add('hidden');
+                        checkIcon.classList.remove('hidden');
+                        
+                        setTimeout(() => {
+                            copyIcon.classList.remove('hidden');
+                            checkIcon.classList.add('hidden');
+                        }, 2000);
+                    });
+                }
             });
         });
+
         // Set current year in footer
         document.getElementById('currentYear').textContent = new Date().getFullYear();
         
@@ -1262,6 +1199,9 @@
                 }
             });
         });
+
+        // Initialize Highlight.js
+        hljs.highlightAll();
     </script>
 </body>
 </html>
