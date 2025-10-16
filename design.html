@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP 8.5 Release Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'php-purple': '#7A86B8',
+                        'php-purple-dark': '#4F5B93',
+                        'php-blue': '#4B5C87',
+                        'code-bg-light': '#f8f9fa',
+                        'code-bg-dark': '#282c34',
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif', '"Apple Color Emoji"', '"Segoe UI Emoji"', '"Segoe UI Symbol"', '"Noto Color Emoji"'],
+                        mono: ['"SFMono-Regular"', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Additional CSS for smooth scrolling and transitions */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom styles for code highlighting */
+        .code-kw { color: #8b5cf6; } /* purple-500 */
+        .dark .code-kw { color: #a78bfa; } /* purple-400 */
+        
+        .code-str { color: #10b981; } /* green-500 */
+        .dark .code-str { color: #34d399; } /* green-400 */
+        
+        .code-cmt { color: #6b7280; } /* gray-500 */
+        .dark .code-cmt { color: #9ca3af; } /* gray-400 */
+        
+        .code-type { color: #0ea5e9; } /* sky-500 */
+        .dark .code-type { color: #38bdf8; } /* sky-400 */
+        
+        .code-fn { color: #2563eb; } /* blue-600 */
+        .dark .code-fn { color: #60a5fa; } /* blue-400 */
+        
+        .code-var { color: #f97316; } /* orange-500 */
+        .dark .code-var { color: #fb923c; } /* orange-400 */
+        
+        .code-num { color: #0d9488; } /* teal-600 */
+        .dark .code-num { color: #14b8a6; } /* teal-500 */
+        
+        .code-attr { color: #eab308; } /* yellow-500 */
+        .dark .code-attr { color: #facc15; } /* yellow-400 */
+        
+        /* Timeline styles */
+        .timeline-node:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            left: 1rem;
+            height: 100%;
+            width: 2px;
+            background-color: #d1d5db; /* gray-300 */
+        }
+        
+        .dark .timeline-node:not(:last-child)::after {
+            background-color: #374151; /* gray-700 */
+        }
+        
+        /* PHP Logo styles */
+        .php-logo .logo-path {
+            fill: white;
+        }
+        
+        .php-logo .logo-path-dark {
+            fill: #0F0F0F;
+        }
+        
+        .light .php-logo .logo-path {
+            fill: url(#purpleGradient);
+        }
+        
+        .light .php-logo-footer .logo-path,
+        .light .php-logo-footer .logo-path-dark {
+            fill: url(#purpleGradientFooter);
+        }
+        
+        .light .php-logo-hero .logo-path,
+        .light .php-logo-hero .logo-path-dark {
+            fill: url(#purpleGradientHero);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" aria-label="PHP 8.5 Homepage">
+                    <!-- PHP 8.5 Official Logo -->
+                    <svg width="160" height="46" viewBox="0 0 467 133" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-10 w-auto php-logo" aria-label="PHP 8.5 Logo" role="img">
+                        <defs>
+                            <linearGradient id="purpleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#7A86B8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#4F5B93;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7998 125.799H0.799805L19.4998 29.6992H59.7998C71.8998 29.6992 80.7998 32.8992 86.2998 39.1992C91.8998 45.5992 93.4998 54.3992 91.2998 65.8992C90.3998 70.5992 88.7998 74.8992 86.6998 78.7992C84.4998 82.6992 81.6998 86.2992 78.1998 89.4992C73.9998 93.3992 69.3998 96.1992 64.2998 97.8992C59.1998 99.5992 52.6998 100.399 44.6998 100.399H26.6998L21.7998 125.799ZM67.6998 49.1992C64.9998 46.2992 59.6998 44.7992 51.7998 44.7992H37.4998L29.6998 85.0992H42.3998C50.7998 85.0992 57.0998 83.4992 61.2998 80.2992C65.3998 77.0992 68.1998 71.7992 69.6998 64.3992C70.9998 57.1992 70.2998 52.1992 67.6998 49.1992Z" fill="white" class="logo-path"/>
+                        <path d="M106.6 4.09961H127.4L122.4 29.6996H140.9C152.6 29.6996 160.6 31.6996 165 35.7996C169.4 39.8996 170.8 46.4996 169 55.5996L160.3 100.4H139.2L147.5 57.7996C148.4 52.9996 148.1 49.6996 146.5 47.8996C144.9 46.0996 141.4 45.2996 136.1 45.2996H119.5L108.8 100.4H87.9004L106.6 4.09961Z" fill="white" class="logo-path"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M185.2 125.799H164.2L182.9 29.6992H223.3C235.4 29.6992 244.3 32.8992 249.8 39.1992C255.4 45.5992 257 54.3992 254.8 65.8992C253.9 70.5992 252.3 74.8992 250.2 78.7992C248 82.6992 245.2 86.2992 241.7 89.4992C237.5 93.3992 232.9 96.1992 227.8 97.8992C222.7 99.5992 216.2 100.399 208.2 100.399H190.2L185.2 125.799ZM231.2 49.1992C228.5 46.2992 223.2 44.7992 215.3 44.7992H200.9L193.1 85.0992H205.8C214.2 85.0992 220.5 83.4992 224.7 80.2992C228.8 77.0992 231.6 71.7992 233.1 64.3992C234.4 57.1992 233.8 52.1992 231.2 49.1992Z" fill="white" class="logo-path"/>
+                        <path d="M317.5 48.5C311.8 34.9 307 23.1 311.7 14.9C313.5 12.4 315.5 11.1 317.7 11.1C322.2 11.1 326.3 16 326.3 16L332 22.9L328.4 14.7C328.2 14.4 322.1 0.5 311.2 0.5C307.4 0.5 303.4 2.2 299.5 5.6L299.4 5.7C289.9 16.7 299.2 37.5 307.5 55.8L313.6 70C316.4 77.3 319.2 86 317.5 92.4C314.9 102.4 306 109.2 305.9 109.3L300.2 113.7L307.1 111.5C307.8 111.3 323.1 106.3 326.8 93C329.1 82.1 326.2 71.2 323.3 62.8C323.7 62.5 322.9 63.1 323.3 62.8L318 49.1" fill="white" class="logo-path"/>
+                        <path d="M334.4 9.89961L327.3 2.09961L332.4 11.3996C332.5 11.4996 338.7 23.0996 330.8 36.5996C327.9 40.7996 323.4 44.9996 317.7 49.1996L307.4 55.8996C307.3 55.7996 307.3 55.6996 307.4 55.8996L307 56.1996C295.5 62.7996 284.8 66.7996 284.6 66.8996C268.7 73.9996 258.7 84.9996 257.3 97.1996C256.2 106.4 260.5 115.4 268.9 121.7L269 121.8C274.3 125 280 126.6 286 126.6C301.7 126.6 314 115.7 314.5 115.2L322.2 108.3L313.1 113.1C313 113.1 305.4 117.1 297.5 117.1C290.4 117.1 285.4 114 282.4 107.7C278.6 94.2996 291.9 85.0996 307.2 74.4996C309.2 73.0996 311.3 71.5996 313.4 70.1996L313.5 70.0996L322.6 63.2996C322.7 63.0996 323 62.8996 323 62.8996C330.5 56.6996 340.4 46.9996 342.7 33.3996C344.5 21.0996 334.8 10.3996 334.4 9.89961Z" fill="#0F0F0F" class="logo-path-dark"/>
+                        <path d="M345.4 83H364.9L361.4 100.7H341.9L345.4 83Z" fill="white" class="logo-path"/>
+                        <path d="M375.68 86.24H417.44C419.28 86.32 421.04 86.2 422.72 85.88C424.4 85.48 425.96 84.92 427.4 84.2C428.76 83.48 429.96 82.4 431 80.96C432.04 79.52 432.84 77.72 433.4 75.56C434.04 73.4 434.2 71.6 433.88 70.16C433.64 68.72 433.04 67.64 432.08 66.92C431.04 66.2 429.76 65.68 428.24 65.36C426.8 64.96 425.12 64.76 423.2 64.76L381.56 64.64L394.88 14.84H466.52L462.56 29.6H410L404.6 49.88H435.44C439.44 49.96 442.88 50.56 445.76 51.68C448.64 52.8 450.96 54.44 452.72 56.6C454.48 58.76 455.52 61.44 455.84 64.64C456.16 67.76 455.76 71.4 454.64 75.56C453.36 80.36 451.52 84.44 449.12 87.8C446.8 91.08 444 93.64 440.72 95.48C437.36 97.32 433.76 98.72 429.92 99.68C426.08 100.56 422 101 417.68 101H371.84L375.68 86.24Z" fill="white" class="logo-path"/>
+                    </svg>
+                </a>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-600 dark:text-gray-300 hover:text-php-purple-dark dark:hover:text-php-purple font-medium transition-colors">Features</a>
+                <a href="#deprecations" class="text-gray-600 dark:text-gray-300 hover:text-php-purple-dark dark:hover:text-php-purple font-medium transition-colors">Deprecations</a>
+                <a href="#roadmap" class="text-gray-600 dark:text-gray-300 hover:text-php-purple-dark dark:hover:text-php-purple font-medium transition-colors">Roadmap</a>
+                <a href="https://www.php.net/manual/en/" class="text-gray-600 dark:text-gray-300 hover:text-php-purple-dark dark:hover:text-php-purple font-medium transition-colors">Docs</a>
+            </nav>
+            <div class="flex items-center space-x-2">
+                <div class="relative" id="languageSelector">
+                    <button class="flex items-center p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none" aria-label="Select language">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h5.25m-5.25-.75h5.25m-5.25 0h5.25M9.75 6.75h1.5m1.5 0h1.5m-1.5 0V3.75" />
+                        </svg>
+                    </button>
+                    <div id="languageDropdown" class="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 ring-1 ring-black ring-opacity-5 hidden">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">English</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Deutsch</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Français</a>
+                    </div>
+                </div>
+                <button id="themeToggle" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900 focus:ring-php-purple" aria-label="Toggle theme">
+                    <!-- Sun icon (shown in dark mode) -->
+                    <svg id="sunIcon" class="w-6 h-6 hidden dark:block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon icon (shown in light mode) -->
+                    <svg id="moonIcon" class="w-6 h-6 block dark:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="relative text-center py-24 md:py-32 lg:py-40 bg-white dark:bg-gray-900 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-php-purple to-php-blue opacity-10 dark:opacity-20 transform -skew-y-3"></div>
+            <div class="container mx-auto px-6 relative">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight flex flex-col items-center">
+                    <!-- PHP 8.5 Official Logo for Hero Section -->
+                    <svg width="300" height="80" viewBox="0 0 467 133" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-20 w-auto php-logo" aria-label="PHP 8.5 Logo" role="img">
+                        <defs>
+                            <linearGradient id="purpleGradientHero" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#7A86B8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#4F5B93;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7998 125.799H0.799805L19.4998 29.6992H59.7998C71.8998 29.6992 80.7998 32.8992 86.2998 39.1992C91.8998 45.5992 93.4998 54.3992 91.2998 65.8992C90.3998 70.5992 88.7998 74.8992 86.6998 78.7992C84.4998 82.6992 81.6998 86.2992 78.1998 89.4992C73.9998 93.3992 69.3998 96.1992 64.2998 97.8992C59.1998 99.5992 52.6998 100.399 44.6998 100.399H26.6998L21.7998 125.799ZM67.6998 49.1992C64.9998 46.2992 59.6998 44.7992 51.7998 44.7992H37.4998L29.6998 85.0992H42.3998C50.7998 85.0992 57.0998 83.4992 61.2998 80.2992C65.3998 77.0992 68.1998 71.7992 69.6998 64.3992C70.9998 57.1992 70.2998 52.1992 67.6998 49.1992Z" fill="white" class="logo-path"/>
+                        <path d="M106.6 4.09961H127.4L122.4 29.6996H140.9C152.6 29.6996 160.6 31.6996 165 35.7996C169.4 39.8996 170.8 46.4996 169 55.5996L160.3 100.4H139.2L147.5 57.7996C148.4 52.9996 148.1 49.6996 146.5 47.8996C144.9 46.0996 141.4 45.2996 136.1 45.2996H119.5L108.8 100.4H87.9004L106.6 4.09961Z" fill="white" class="logo-path"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M185.2 125.799H164.2L182.9 29.6992H223.3C235.4 29.6992 244.3 32.8992 249.8 39.1992C255.4 45.5992 257 54.3992 254.8 65.8992C253.9 70.5992 252.3 74.8992 250.2 78.7992C248 82.6992 245.2 86.2992 241.7 89.4992C237.5 93.3992 232.9 96.1992 227.8 97.8992C222.7 99.5992 216.2 100.399 208.2 100.399H190.2L185.2 125.799ZM231.2 49.1992C228.5 46.2992 223.2 44.7992 215.3 44.7992H200.9L193.1 85.0992H205.8C214.2 85.0992 220.5 83.4992 224.7 80.2992C228.8 77.0992 231.6 71.7992 233.1 64.3992C234.4 57.1992 233.8 52.1992 231.2 49.1992Z" fill="white" class="logo-path"/>
+                        <path d="M317.5 48.5C311.8 34.9 307 23.1 311.7 14.9C313.5 12.4 315.5 11.1 317.7 11.1C322.2 11.1 326.3 16 326.3 16L332 22.9L328.4 14.7C328.2 14.4 322.1 0.5 311.2 0.5C307.4 0.5 303.4 2.2 299.5 5.6L299.4 5.7C289.9 16.7 299.2 37.5 307.5 55.8L313.6 70C316.4 77.3 319.2 86 317.5 92.4C314.9 102.4 306 109.2 305.9 109.3L300.2 113.7L307.1 111.5C307.8 111.3 323.1 106.3 326.8 93C329.1 82.1 326.2 71.2 323.3 62.8C323.7 62.5 322.9 63.1 323.3 62.8L318 49.1" fill="white" class="logo-path"/>
+                        <path d="M334.4 9.89961L327.3 2.09961L332.4 11.3996C332.5 11.4996 338.7 23.0996 330.8 36.5996C327.9 40.7996 323.4 44.9996 317.7 49.1996L307.4 55.8996C307.3 55.7996 307.3 55.6996 307.4 55.8996L307 56.1996C295.5 62.7996 284.8 66.7996 284.6 66.8996C268.7 73.9996 258.7 84.9996 257.3 97.1996C256.2 106.4 260.5 115.4 268.9 121.7L269 121.8C274.3 125 280 126.6 286 126.6C301.7 126.6 314 115.7 314.5 115.2L322.2 108.3L313.1 113.1C313 113.1 305.4 117.1 297.5 117.1C290.4 117.1 285.4 114 282.4 107.7C278.6 94.2996 291.9 85.0996 307.2 74.4996C309.2 73.0996 311.3 71.5996 313.4 70.1996L313.5 70.0996L322.6 63.2996C322.7 63.0996 323 62.8996 323 62.8996C330.5 56.6996 340.4 46.9996 342.7 33.3996C344.5 21.0996 334.8 10.3996 334.4 9.89961Z" fill="#0F0F0F" class="logo-path-dark"/>
+                        <path d="M345.4 83H364.9L361.4 100.7H341.9L345.4 83Z" fill="white" class="logo-path"/>
+                        <path d="M375.68 86.24H417.44C419.28 86.32 421.04 86.2 422.72 85.88C424.4 85.48 425.96 84.92 427.4 84.2C428.76 83.48 429.96 82.4 431 80.96C432.04 79.52 432.84 77.72 433.4 75.56C434.04 73.4 434.2 71.6 433.88 70.16C433.64 68.72 433.04 67.64 432.08 66.92C431.04 66.2 429.76 65.68 428.24 65.36C426.8 64.96 425.12 64.76 423.2 64.76L381.56 64.64L394.88 14.84H466.52L462.56 29.6H410L404.6 49.88H435.44C439.44 49.96 442.88 50.56 445.76 51.68C448.64 52.8 450.96 54.44 452.72 56.6C454.48 58.76 455.52 61.44 455.84 64.64C456.16 67.76 455.76 71.4 454.64 75.56C453.36 80.36 451.52 84.44 449.12 87.8C446.8 91.08 444 93.64 440.72 95.48C437.36 97.32 433.76 98.72 429.92 99.68C426.08 100.56 422 101 417.68 101H371.84L375.68 86.24Z" fill="white" class="logo-path"/>
+                    </svg>
+                </h1>
+                <p class="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-gray-600 dark:text-gray-300">
+                    Released November 21, 2024. A major update of the PHP language featuring the new URI extension, support for modifying properties while cloning, the Pipe operator, performance improvements, bug fixes, and general cleanup.
+                </p>
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="https://www.php.net/downloads.php" class="px-8 py-3 bg-php-purple-dark hover:bg-php-blue text-white font-semibold rounded-lg shadow-lg transition-transform transform hover:scale-105">
+                        Download
+                    </a>
+                    <a href="https://www.php.net/migration85" class="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        Migration Guide
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-gray-50 dark:bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-php-purple-dark dark:text-php-purple">What's New in PHP 8.5?</h2>
+                    <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">A new major version with powerful features, performance improvements, and much more.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+                    <!-- Feature Card 1 -->
+                    <a href="#feature-clone-with" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-4 4m0 0l-4-4m4 4V3" />
+                                </svg>
+                            </div>
+                            <h3 class="ml-4 text-xl font-bold text-php-blue dark:text-gray-100">Clone with</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">Support for modifying properties while cloning objects with a more concise syntax.</p>
+                    </a>
+
+                    <!-- Feature Card 2 -->
+                    <a href="#feature-pipe-operator" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                            </div>
+                            <h3 class="ml-4 text-xl font-bold text-php-blue dark:text-gray-100">Pipe Operator</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">The Pipe operator provides a more readable way to chain function calls by passing the result of one expression as the first argument to the next function.</p>
+                    </a>
+
+                    <!-- Feature Card 3 -->
+                    <a href="#feature-nodiscard" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <h3 class="ml-4 text-xl font-bold text-php-blue dark:text-gray-100">#[\NoDiscard] Attribute</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">The #[\NoDiscard] attribute ensures that the return value of a function is either used or intentionally ignored, helping prevent bugs where return values are accidentally ignored.</p>
+                    </a>
+
+                    <!-- Feature Card 4 -->
+                    <a href="#feature-uri-extension" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                                </svg>
+                            </div>
+                            <h3 class="ml-4 text-xl font-bold text-php-blue dark:text-gray-100">New URI Extension</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">RFC 3986 and WHATWG URL compliant API with new classes like Uri\Rfc3986\Uri and Uri\WhatWg\Url.</p>
+                    </a>
+
+                    <!-- Feature Card 5 -->
+                    <a href="#feature-array-functions" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                                </svg>
+                            </div>
+                            <h3 class="ml-4 text-xl font-bold text-php-blue dark:text-gray-100">array_first() and array_last()</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">Simplified array element retrieval with new built-in functions for common operations.</p>
+                    </a>
+
+                    <!-- Feature Card 6 -->
+                    <a href="#feature-additional" class="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-2xl border border-gray-200 dark:border-gray-700 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center mb-4">
+                            <div class="p-3 rounded-full bg-php-purple/20 dark:bg-php-purple/30 text-php-purple-dark dark:text-php-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                            </div>
+                            <h3 class="ml-4 text-xl font-bold text-php-blue dark:text-gray-100">Additional Enhancements</h3>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-300">Property Promotion for final classes, Attributes for constants, #[\Override] for properties, and more.</p>
+                    </a>
+                </div>
+
+                <div class="space-y-24">
+                    <!-- Feature 1: Clone With -->
+                    <div id="feature-clone-with" class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
+                            Clone With
+                        </h3>
+                        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
+                            <p>It is now possible to update properties during object cloning by passing an associative array with the updated values to the <code>clone()</code> function. This enables straight-forward support of the "with-er" pattern for <code>readonly</code> classes.</p>
+                            
+                            <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- Before -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="before-clone-with" aria-label="Copy code for Before PHP 8.5">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
+        <span class="code-kw">public</span> <span class="code-type">string</span> <span class="code-var">$version</span> = <span class="code-str">'PHP 8.4'</span>,
+    ) {}
+
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">withVersion</span>(<span class="code-type">string</span> <span class="code-var">$version</span>): <span class="code-kw">self</span>
+    {
+        <span class="code-var">$newObject</span> = <span class="code-kw">clone</span> <span class="code-var">$this</span>;
+        <span class="code-var">$newObject</span>-><span class="code-var">version</span> = <span class="code-var">$version</span>;
+        <span class="code-kw">return</span> <span class="code-var">$newObject</span>;
+    }
+}
+
+<span class="code-var">$version</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>();
+<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-var">version</span>);
+<span class="code-cmt">// string(7) "PHP 8.4"</span>
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-fn">withVersion</span>(<span class="code-str">'PHP 8.5'</span>)-><span class="code-var">version</span>);
+<span class="code-cmt">// Fatal error: Uncaught Error: Cannot modify readonly property PhpVersion::$version</span></code></pre>
+                                </div>
+                                
+                                <!-- After -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="after-clone-with" aria-label="Copy code for PHP 8.5+">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre id="after-clone-with" class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
+        <span class="code-kw">public</span> <span class="code-type">string</span> <span class="code-var">$version</span> = <span class="code-str">'PHP 8.4'</span>,
+    ) {}
+
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">withVersion</span>(<span class="code-type">string</span> <span class="code-var">$version</span>): <span class="code-kw">self</span>
+    {
+        <span class="code-kw">return</span> <span class="code-kw">clone</span>(<span class="code-var">$this</span>, [
+            <span class="code-str">'version'</span> => <span class="code-var">$version</span>,
+        ]);
+    }
+}
+
+<span class="code-var">$version</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>();
+<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-var">version</span>);
+<span class="code-cmt">// string(7) "PHP 8.4"</span>
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-fn">withVersion</span>(<span class="code-str">'PHP 8.5'</span>)-><span class="code-var">version</span>);
+<span class="code-cmt">// string(7) "PHP 8.5"</span>
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$version</span>-><span class="code-var">version</span>);
+<span class="code-cmt">// string(7) "PHP 8.4"</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: Pipe Operator -->
+                    <div id="feature-pipe-operator" class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
+                            Pipe Operator
+                        </h3>
+                        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
+                            <p>The Pipe operator provides a more readable way to chain function calls by passing the result of one expression as the first argument to the next function.</p>
+                            
+                            <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- Before -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$input = ' Some kind of string. ';$output = strtolower(    str_replace(['.', '/', '…'], '',        str_replace(' ', '-',            trim($input)        )    ));var_dump($output);// string(19) \"some-kind-of-string\"" aria-label="Copy code for Before PHP 8.5">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$input</span> = <span class="code-str">' Some kind of string. '</span>;
+
+<span class="code-var">$output</span> = <span class="code-fn">strtolower</span>(
+    <span class="code-fn">str_replace</span>([<span class="code-str">'.'</span>, <span class="code-str">'/'</span>, <span class="code-str">'…'</span>], <span class="code-str">''</span>,
+        <span class="code-fn">str_replace</span>(<span class="code-str">' '</span>, <span class="code-str">'-'</span>,
+            <span class="code-fn">trim</span>(<span class="code-var">$input</span>)
+        )
+    )
+);
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$output</span>);
+<span class="code-cmt">// string(19) "some-kind-of-string"</span></code></pre>
+                                </div>
+                                
+                                <!-- After -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$input = ' Some kind of string. ';$output = $input    |> trim(...)    |> (fn($string) => str_replace(' ', '-', $string))    |> (fn($string) => str_replace(['.', '/', '…'], '', $string))    |> strtolower(...);var_dump($output);// string(19) \"some-kind-of-string\"" aria-label="Copy code for PHP 8.5+">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$input</span> = <span class="code-str">' Some kind of string. '</span>;
+
+<span class="code-var">$output</span> = <span class="code-var">$input</span>
+    |> <span class="code-fn">trim</span>(...)
+    |> (<span class="code-kw">fn</span>(<span class="code-var">$string</span>) => <span class="code-fn">str_replace</span>(<span class="code-str">' '</span>, <span class="code-str">'-'</span>, <span class="code-var">$string</span>))
+    |> (<span class="code-kw">fn</span>(<span class="code-var">$string</span>) => <span class="code-fn">str_replace</span>([<span class="code-str">'.'</span>, <span class="code-str">'/'</span>, <span class="code-str">'…'</span>], <span class="code-str">''</span>, <span class="code-var">$string</span>))
+    |> <span class="code-fn">strtolower</span>(...);
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$output</span>);
+<span class="code-cmt">// string(19) "some-kind-of-string"</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Readonly properties enhancements -->
+                    <div id="feature-nodiscard" class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
+                            #[\NoDiscard] Attribute
+                        </h3>
+                        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
+                            <p>By adding the #[\NoDiscard] attribute to a function, PHP will check whether the returned value is consumed and emit a warning if it is not. This allows to improve the safety of APIs where the returned value is important, but where it is easy to forget using the return value by accident.</p>
+                            
+                            <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- Before -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="function getPhpVersion(): string{    return 'PHP 8.4';}getPhpVersion(); // No Errors" aria-label="Copy code for Before PHP 8.5">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">function</span> <span class="code-fn">getPhpVersion</span>(): <span class="code-type">string</span>
+{
+    <span class="code-kw">return</span> <span class="code-str">'PHP 8.4'</span>;
+}
+
+<span class="code-fn">getPhpVersion</span>(); <span class="code-cmt">// No Errors</span></code></pre>
+                                </div>
+                                
+                                <!-- After -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="#[\NoDiscard]function getPhpVersion(): string{    return 'PHP 8.5';}getPhpVersion();// Warning: The return value of function getPhpVersion() should either be used or intentionally ignored by casting it as (void)" aria-label="Copy code for PHP 8.5+">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-attr">#[\NoDiscard]</span>
+<span class="code-kw">function</span> <span class="code-fn">getPhpVersion</span>(): <span class="code-type">string</span>
+{
+    <span class="code-kw">return</span> <span class="code-str">'PHP 8.5'</span>;
+}
+
+<span class="code-fn">getPhpVersion</span>();
+<span class="code-cmt">// Warning: The return value of function getPhpVersion() should either be used or intentionally ignored by casting it as (void)</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4: #[Override] attribute -->
+                    <div id="feature-uri-extension" class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
+                            New URI Extension
+                        </h3>
+                        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
+                            <p>As an always-available part of PHP's standard library the new URI extension provides APIs to parse and modify URIs and URLs according to the RFC 3986 and the WHATWG URL standards.</p>
+                            
+                            <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- Before -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$components = parse_url(\"https://php.net/releases/8.5/en.php\");var_dump($components['host']);// string(7) \"php.net\"" aria-label="Copy code for Before PHP 8.5">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$components</span> = <span class="code-fn">parse_url</span>(<span class="code-str">"https://php.net/releases/8.5/en.php"</span>);
+<span class="code-fn">var_dump</span>(<span class="code-var">$components</span>[<span class="code-str">'host'</span>]);
+<span class="code-cmt">// string(7) "php.net"</span></code></pre>
+                                </div>
+                                
+                                <!-- After -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="use Uri\Rfc3986\Uri;$uri = new Uri(\"https://php.net/releases/8.5/en.php\");var_dump($uri-&gt;getHost());// string(7) \"php.net\"" aria-label="Copy code for PHP 8.5+">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">use</span> <span class="code-type">Uri\Rfc3986\Uri</span>;
+
+<span class="code-var">$uri</span> = <span class="code-kw">new</span> <span class="code-type">Uri</span>(<span class="code-str">"https://php.net/releases/8.5/en.php"</span>);
+<span class="code-fn">var_dump</span>(<span class="code-var">$uri</span>-><span class="code-fn">getHost</span>());
+<span class="code-cmt">// string(7) "php.net"</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 5: New array_first() and array_last() functions -->
+                    <div id="feature-array-functions" class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
+                            New array_first() and array_last() functions
+                        </h3>
+                        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
+                            <p>Simplified array element retrieval with new built-in functions for common operations.</p>
+                            
+                            <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- Before -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$php = [    'php-82' => ['state' => 'security', 'branch' => 'PHP-8.2'],    'php-83' => ['state' => 'active', 'branch' => 'PHP-8.3'],    'php-84' => ['state' => 'active', 'branch' => 'PHP-8.4'],    'php-85' => ['state' => 'upcoming', 'branch' => 'PHP-8.5'],];$upcomingRelease = null;foreach ($php as $key => $version) {    if ($version['state'] === 'upcoming') {        $upcomingRelease = $version;        break;    }}var_dump($upcomingRelease);" aria-label="Copy code for Before PHP 8.5">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$php</span> = [
+    <span class="code-str">'php-82'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'security'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.2'</span>],
+    <span class="code-str">'php-83'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.3'</span>],
+    <span class="code-str">'php-84'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.4'</span>],
+    <span class="code-str">'php-85'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'upcoming'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.5'</span>],
+];
+
+<span class="code-var">$upcomingRelease</span> = <span class="code-kw">null</span>;
+<span class="code-kw">foreach</span> (<span class="code-var">$php</span> <span class="code-kw">as</span> <span class="code-var">$key</span> => <span class="code-var">$version</span>) {
+    <span class="code-kw">if</span> (<span class="code-var">$version</span>[<span class="code-str">'state'</span>] === <span class="code-str">'upcoming'</span>) {
+        <span class="code-var">$upcomingRelease</span> = <span class="code-var">$version</span>;
+        <span class="code-kw">break</span>;
+    }
+}
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$upcomingRelease</span>);</code></pre>
+                                </div>
+                                
+                                <!-- After -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="$php = [    'php-82' => ['state' => 'security', 'branch' => 'PHP-8.2'],    'php-83' => ['state' => 'active', 'branch' => 'PHP-8.3'],    'php-84' => ['state' => 'active', 'branch' => 'PHP-8.4'],    'php-85' => ['state' => 'upcoming', 'branch' => 'PHP-8.5'],];$upcomingRelease = array_first(    array_filter(        $php,        static fn($version) => $version['state'] === 'upcoming'    ));var_dump($upcomingRelease);" aria-label="Copy code for PHP 8.5+">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-var">$php</span> = [
+    <span class="code-str">'php-82'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'security'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.2'</span>],
+    <span class="code-str">'php-83'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.3'</span>],
+    <span class="code-str">'php-84'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'active'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.4'</span>],
+    <span class="code-str">'php-85'</span> => [<span class="code-str">'state'</span> => <span class="code-str">'upcoming'</span>, <span class="code-str">'branch'</span> => <span class="code-str">'PHP-8.5'</span>],
+];
+
+<span class="code-var">$upcomingRelease</span> = <span class="code-fn">array_first</span>(
+    <span class="code-fn">array_filter</span>(
+        <span class="code-var">$php</span>,
+        <span class="code-kw">static</span> <span class="code-kw">fn</span>(<span class="code-var">$version</span>) => <span class="code-var">$version</span>[<span class="code-str">'state'</span>] === <span class="code-str">'upcoming'</span>
+    ));
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$upcomingRelease</span>);</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 6: Closures and First Class Callables in Constant Expressions -->
+                    <div id="feature-additional" class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
+                            Closures and First Class Callables in Constant Expressions
+                        </h3>
+                        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
+                            <p>PHP 8.5 allows using closures and first-class callables in constant expressions, enabling more powerful and flexible constant definitions.</p>
+                            
+                            <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- Before -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="final class CalculatorTest extends \PHPUnit\Framework\TestCase{    #[DataProvider('subtractionProvider')]    public function testSubtraction(        int $minuend,        int $subtrahend,        int $result    ): void    {        $this->assertSame(            $result,            Calculator::subtract($minuend, $subtrahend)        );    }    public static function subtractionProvider(): iterable    {        for ($i = -10; $i <= 10; $i++) {            yield [$i, $i, 0];            yield [$i, 0, $i];            yield [0, $i, -$i];        }    }}" aria-label="Copy code for Before PHP 8.5">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">class</span> <span class="code-type">CalculatorTest</span> <span class="code-kw">extends</span> <span class="code-type">\PHPUnit\Framework\TestCase</span>
+{
+    <span class="code-attr">#[DataProvider</span>(<span class="code-str">'subtractionProvider'</span>)<span class="code-attr">]</span>
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">testSubtraction</span>(
+        <span class="code-type">int</span> <span class="code-var">$minuend</span>,
+        <span class="code-type">int</span> <span class="code-var">$subtrahend</span>,
+        <span class="code-type">int</span> <span class="code-var">$result</span>
+    ): <span class="code-kw">void</span>
+    {
+        <span class="code-var">$this</span>-><span class="code-fn">assertSame</span>(
+            <span class="code-var">$result</span>,
+            <span class="code-type">Calculator</span>::<span class="code-fn">subtract</span>(<span class="code-var">$minuend</span>, <span class="code-var">$subtrahend</span>)
+        );
+    }
+
+    <span class="code-kw">public</span> <span class="code-kw">static</span> <span class="code-kw">function</span> <span class="code-fn">subtractionProvider</span>(): <span class="code-type">iterable</span>
+    {
+        <span class="code-kw">for</span> (<span class="code-var">$i</span> = -10; <span class="code-var">$i</span> <= 10; <span class="code-var">$i</span>++) {
+            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, <span class="code-var">$i</span>, 0];
+            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, 0, <span class="code-var">$i</span>];
+            <span class="code-kw">yield</span> [0, <span class="code-var">$i</span>, -<span class="code-var">$i</span>];
+        }
+    }
+}</code></pre>
+                                </div>
+                                
+                                <!-- After -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-code="final class CalculatorTest{    #[Test\CaseGenerator(static function (): iterable    {        for ($i = -10; $i <= 10; $i++) {            yield [$i, $i, 0];            yield [$i, 0, $i];            yield [0, $i, -$i];        }    })]    public function testSubtraction(        int $minuend,        int $subtrahend,        int $result    )    {        \assert(            Calculator::subtract($minuend, $subtrahend) === $result        );    }}" aria-label="Copy code for PHP 8.5+">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">class</span> <span class="code-type">CalculatorTest</span>
+{
+    <span class="code-attr">#[Test\CaseGenerator</span>(<span class="code-kw">static</span> <span class="code-kw">function</span> (): <span class="code-type">iterable</span>
+    {
+        <span class="code-kw">for</span> (<span class="code-var">$i</span> = -10; <span class="code-var">$i</span> <= 10; <span class="code-var">$i</span>++) {
+            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, <span class="code-var">$i</span>, 0];
+            <span class="code-kw">yield</span> [<span class="code-var">$i</span>, 0, <span class="code-var">$i</span>];
+            <span class="code-kw">yield</span> [0, <span class="code-var">$i</span>, -<span class="code-var">$i</span>];
+        }
+    })<span class="code-attr">]</span>
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">testSubtraction</span>(
+        <span class="code-type">int</span> <span class="code-var">$minuend</span>,
+        <span class="code-type">int</span> <span class="code-var">$subtrahend</span>,
+        <span class="code-type">int</span> <span class="code-var">$result</span>
+    )
+    {
+        <span class="code-fn">\assert</span>(
+            <span class="code-type">Calculator</span>::<span class="code-fn">subtract</span>(<span class="code-var">$minuend</span>, <span class="code-var">$subtrahend</span>) === <span class="code-var">$result</span>
+        );
+    }
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 7: Persistent cURL Share Handles -->
+                    <div id="feature-curl" class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4 border-l-4 border-php-purple pl-4">
+                            Persistent cURL Share Handles
+                        </h3>
+                        <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
+                            <p>New CurlSharePersistentHandle class, curl_multi_get_handles(), curl_share_init_persistent() functions are available.</p>
+                            
+                            <div class="my-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <!-- Before -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">Before PHP 8.5</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="before-clone-with" aria-label="Copy code for Before PHP 8.5">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre id="before-clone-with" class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
+        <span class="code-kw">public</span> <span class="code-kw">readonly</span> <span class="code-type">string</span> <span class="code-var">$version</span>
+    ) {}
+}
+
+<span class="code-var">$php</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>(<span class="code-str">'8.5'</span>);
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$php</span>);</code></pre>
+                                </div>
+                                
+                                <!-- After -->
+                                <div class="relative group rounded-lg bg-code-bg-light dark:bg-code-bg-dark border border-gray-200 dark:border-gray-700 shadow-md overflow-hidden flex flex-col">
+                                    <div class="px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 flex justify-between items-center">
+                                        <h4 class="font-semibold text-sm text-gray-700 dark:text-gray-300">PHP 8.5+</h4>
+                                        <button class="copy-btn p-1.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 opacity-50 group-hover:opacity-100 transition-opacity focus:outline-none focus:ring-2 focus:ring-php-purple-dark" data-target="after-clone-with" aria-label="Copy code for PHP 8.5+">
+                                            <svg class="w-4 h-4 copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                            </svg>
+                                            <svg class="w-4 h-4 check-icon hidden text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <pre id="after-clone-with" class="p-4 text-sm overflow-x-auto flex-grow"><code class="font-mono"><span class="code-kw">final</span> <span class="code-kw">readonly</span> <span class="code-kw">class</span> <span class="code-type">PhpVersion</span> {
+    <span class="code-kw">public</span> <span class="code-kw">function</span> <span class="code-fn">__construct</span>(
+        <span class="code-kw">public</span> <span class="code-kw">readonly</span> <span class="code-type">string</span> <span class="code-var">$version</span>
+    ) {}
+}
+
+<span class="code-var">$php</span> = <span class="code-kw">new</span> <span class="code-type">PhpVersion</span>(<span class="code-str">'8.5'</span>);
+
+<span class="code-fn">var_dump</span>(<span class="code-var">$php</span>);</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Classes, Interfaces, and Functions -->
+        <section id="new-classes" class="py-20 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-php-purple-dark dark:text-php-purple">New Classes, Interfaces, and Functions</h2>
+                    <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">PHP 8.5 introduces several new classes, interfaces, and functions that expand the language's capabilities.</p>
+                </div>
+                
+                <div class="max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Property Promotion</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Now available for final classes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Attributes for Constants</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Attributes are now available for constants</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">#[\Override] for Properties</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">The Override attribute now works on properties</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">#[\Deprecated] for Traits</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Deprecation attribute now available for traits</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Asymmetric Visibility</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">Now available for static properties</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">#[\DelayedTargetValidation]</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New attribute for delayed validation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 7 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Error Handler Functions</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New <code class="text-php-purple-dark dark:text-php-purple">get_error_handler()</code> and <code class="text-php-purple-dark dark:text-php-purple">get_exception_handler()</code></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 8 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Closure::getCurrent</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New method to get current closure</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 9 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">DOM Methods</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New <code class="text-php-purple-dark dark:text-php-purple">getElementsByClassName()</code> and <code class="text-php-purple-dark dark:text-php-purple">insertAdjacentHTML()</code></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 10 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Enchant Functions</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New dictionary management functions</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 11 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">grapheme_levenshtein()</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New function for grapheme distance calculation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 12 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">OPcache Function</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New <code class="text-php-purple-dark dark:text-php-purple">opcache_is_script_cached_in_file_cache()</code></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 13 -->
+                        <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-l-4 border-php-purple hover:shadow-lg transition-shadow md:col-span-2">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-php-purple-dark dark:text-php-purple" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Reflection Methods</h3>
+                                    <p class="text-gray-600 dark:text-gray-300">New <code class="text-php-purple-dark dark:text-php-purple">ReflectionConstant::getFileName()</code>, <code class="text-php-purple-dark dark:text-php-purple">getExtension()</code>, <code class="text-php-purple-dark dark:text-php-purple">getExtensionName()</code>, <code class="text-php-purple-dark dark:text-php-purple">getAttributes()</code>, and <code class="text-php-purple-dark dark:text-php-purple">ReflectionProperty::getMangledName()</code></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deprecations Section -->
+        <section id="deprecations" class="py-20 bg-gray-100 dark:bg-gray-800">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-2 text-php-purple-dark dark:text-php-purple">Deprecations & Changes</h2>
+                <p class="text-center text-lg text-gray-600 dark:text-gray-400 mb-12">
+                    PHP 8.5 continues to refine the language by deprecating older functionalities.
+                </p>
+
+
+                <!-- Card 13 
+                <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow md:col-span-2">
+                    <h3 class="text-xl font-semibold text-php-blue dark:text-gray-100 mb-2">Reflection Methods</h3>
+                    <p class="text-gray-700 dark:text-gray-300">New <code class="text-php-purple-dark dark:text-php-purple">ReflectionConstant::getFileName()</code>, <code class="text-php-purple-dark dark:text-php-purple">getExtension()</code>, <code class="text-php-purple-dark dark:text-php-purple">getExtensionName()</code>, <code class="text-php-purple-dark dark:text-php-purple">getAttributes()</code>, and <code class="text-php-purple-dark dark:text-php-purple">ReflectionProperty::getMangledName()</code></p>
+                </div>
+                -->
+            </div>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section id="roadmap" class="py-20 bg-white dark:bg-gray-900">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-2 text-php-purple-dark dark:text-php-purple">Roadmap</h2>
+                <p class="text-center text-lg text-gray-600 dark:text-gray-400 mb-12">
+                    Looking ahead at the future of PHP development and release cycles.
+                </p>
+                <div class="max-w-2xl mx-auto">
+                    <div class="space-y-8">
+                        <!-- PHP 8.3 -->
+                        <div class="relative timeline-node">
+                            <div class="flex items-center">
+                                <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-gray-400 dark:bg-gray-600">
+                                    3
+                                </div>
+                                <div class="flex-1 ml-4">
+                                    <h4 class="font-semibold text-lg text-gray-900 dark:text-white">PHP 8.3</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Nov 2023</p>
+                                </div>
+                                <div class="px-3 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">
+                                    Active Support
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- PHP 8.4 -->
+                        <div class="relative timeline-node">
+                            <div class="flex items-center">
+                                <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-gray-400 dark:bg-gray-600">
+                                    4
+                                </div>
+                                <div class="flex-1 ml-4">
+                                    <h4 class="font-semibold text-lg text-gray-900 dark:text-white">PHP 8.4</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Nov 2024</p>
+                                </div>
+                                <div class="px-3 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">
+                                    Active Support
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- PHP 8.5 -->
+                        <div class="relative timeline-node">
+                            <div class="flex items-center">
+                                <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-php-purple">
+                                    5
+                                </div>
+                                <div class="flex-1 ml-4">
+                                    <h4 class="font-semibold text-lg text-gray-900 dark:text-white">PHP 8.5</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Nov 2025</p>
+                                </div>
+                                <div class="px-3 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">
+                                    In Development
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- PHP 9.0 -->
+                        <div class="relative timeline-node">
+                            <div class="flex items-center">
+                                <div class="z-10 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold bg-gray-400 dark:bg-gray-600">
+                                    0
+                                </div>
+                                <div class="flex-1 ml-4">
+                                    <h4 class="font-semibold text-lg text-gray-900 dark:text-white">PHP 9.0</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Future</p>
+                                </div>
+                                <div class="px-3 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300">
+                                    Planned
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
+                    <p>Each release branch is actively supported for two years from its initial stable release. After this period, each branch is supported for an additional year for critical security issues only.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-black text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- About Section -->
+                <div class="flex flex-col">
+                    <div class="flex items-center mb-4">
+                <!-- PHP 8.5 Official Logo -->
+                <svg width="160" height="46" viewBox="0 0 467 133" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-10 w-auto php-logo" aria-label="PHP 8.5 Logo" role="img">
+                    <defs>
+                        <linearGradient id="purpleGradientFooter" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#7A86B8;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#4F5B93;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7998 125.799H0.799805L19.4998 29.6992H59.7998C71.8998 29.6992 80.7998 32.8992 86.2998 39.1992C91.8998 45.5992 93.4998 54.3992 91.2998 65.8992C90.3998 70.5992 88.7998 74.8992 86.6998 78.7992C84.4998 82.6992 81.6998 86.2992 78.1998 89.4992C73.9998 93.3992 69.3998 96.1992 64.2998 97.8992C59.1998 99.5992 52.6998 100.399 44.6998 100.399H26.6998L21.7998 125.799ZM67.6998 49.1992C64.9998 46.2992 59.6998 44.7992 51.7998 44.7992H37.4998L29.6998 85.0992H42.3998C50.7998 85.0992 57.0998 83.4992 61.2998 80.2992C65.3998 77.0992 68.1998 71.7992 69.6998 64.3992C70.9998 57.1992 70.2998 52.1992 67.6998 49.1992Z" fill="white" class="logo-path"/>
+                    <path d="M106.6 4.09961H127.4L122.4 29.6996H140.9C152.6 29.6996 160.6 31.6996 165 35.7996C169.4 39.8996 170.8 46.4996 169 55.5996L160.3 100.4H139.2L147.5 57.7996C148.4 52.9996 148.1 49.6996 146.5 47.8996C144.9 46.0996 141.4 45.2996 136.1 45.2996H119.5L108.8 100.4H87.9004L106.6 4.09961Z" fill="white" class="logo-path"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M185.2 125.799H164.2L182.9 29.6992H223.3C235.4 29.6992 244.3 32.8992 249.8 39.1992C255.4 45.5992 257 54.3992 254.8 65.8992C253.9 70.5992 252.3 74.8992 250.2 78.7992C248 82.6992 245.2 86.2992 241.7 89.4992C237.5 93.3992 232.9 96.1992 227.8 97.8992C222.7 99.5992 216.2 100.399 208.2 100.399H190.2L185.2 125.799ZM231.2 49.1992C228.5 46.2992 223.2 44.7992 215.3 44.7992H200.9L193.1 85.0992H205.8C214.2 85.0992 220.5 83.4992 224.7 80.2992C228.8 77.0992 231.6 71.7992 233.1 64.3992C234.4 57.1992 233.8 52.1992 231.2 49.1992Z" fill="white" class="logo-path"/>
+                    <path d="M317.5 48.5C311.8 34.9 307 23.1 311.7 14.9C313.5 12.4 315.5 11.1 317.7 11.1C322.2 11.1 326.3 16 326.3 16L332 22.9L328.4 14.7C328.2 14.4 322.1 0.5 311.2 0.5C307.4 0.5 303.4 2.2 299.5 5.6L299.4 5.7C289.9 16.7 299.2 37.5 307.5 55.8L313.6 70C316.4 77.3 319.2 86 317.5 92.4C314.9 102.4 306 109.2 305.9 109.3L300.2 113.7L307.1 111.5C307.8 111.3 323.1 106.3 326.8 93C329.1 82.1 326.2 71.2 323.3 62.8C323.7 62.5 322.9 63.1 323.3 62.8L318 49.1" fill="white" class="logo-path"/>
+                    <path d="M334.4 9.89961L327.3 2.09961L332.4 11.3996C332.5 11.4996 338.7 23.0996 330.8 36.5996C327.9 40.7996 323.4 44.9996 317.7 49.1996L307.4 55.8996C307.3 55.7996 307.3 55.6996 307.4 55.8996L307 56.1996C295.5 62.7996 284.8 66.7996 284.6 66.8996C268.7 73.9996 258.7 84.9996 257.3 97.1996C256.2 106.4 260.5 115.4 268.9 121.7L269 121.8C274.3 125 280 126.6 286 126.6C301.7 126.6 314 115.7 314.5 115.2L322.2 108.3L313.1 113.1C313 113.1 305.4 117.1 297.5 117.1C290.4 117.1 285.4 114 282.4 107.7C278.6 94.2996 291.9 85.0996 307.2 74.4996C309.2 73.0996 311.3 71.5996 313.4 70.1996L313.5 70.0996L322.6 63.2996C322.7 63.0996 323 62.8996 323 62.8996C330.5 56.6996 340.4 46.9996 342.7 33.3996C344.5 21.0996 334.8 10.3996 334.4 9.89961Z" fill="#0F0F0F" class="logo-path-dark"/>
+                    <path d="M345.4 83H364.9L361.4 100.7H341.9L345.4 83Z" fill="white" class="logo-path"/>
+                    <path d="M375.68 86.24H417.44C419.28 86.32 421.04 86.2 422.72 85.88C424.4 85.48 425.96 84.92 427.4 84.2C428.76 83.48 429.96 82.4 431 80.96C432.04 79.52 432.84 77.72 433.4 75.56C434.04 73.4 434.2 71.6 433.88 70.16C433.64 68.72 433.04 67.64 432.08 66.92C431.04 66.2 429.76 65.68 428.24 65.36C426.8 64.96 425.12 64.76 423.2 64.76L381.56 64.64L394.88 14.84H466.52L462.56 29.6H410L404.6 49.88H435.44C439.44 49.96 442.88 50.56 445.76 51.68C448.64 52.8 450.96 54.44 452.72 56.6C454.48 58.76 455.52 61.44 455.84 64.64C456.16 67.76 455.76 71.4 454.64 75.56C453.36 80.36 451.52 84.44 449.12 87.8C446.8 91.08 444 93.64 440.72 95.48C437.36 97.32 433.76 98.72 429.92 99.68C426.08 100.56 422 101 417.68 101H371.84L375.68 86.24Z" fill="white" class="logo-path"/>
+                </svg>
+                <span class="ml-3 text-2xl font-bold text-white">PHP</span>
+                    </div>
+                    <p class="text-gray-400">
+                        PHP is a popular general-purpose scripting language that is especially suited to web development.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors duration-200">New Features</a></li>
+                        <li><a href="#deprecations" class="text-gray-400 hover:text-white transition-colors duration-200">Deprecations</a></li>
+                        <li><a href="#roadmap" class="text-gray-400 hover:text-white transition-colors duration-200">Roadmap</a></li>
+                        <li><a href="https://www.php.net/downloads.php" class="text-gray-400 hover:text-white transition-colors duration-200">Downloads</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://www.php.net/manual/en/" class="text-gray-400 hover:text-white transition-colors duration-200">Documentation</a></li>
+                        <li><a href="https://www.php.net/migration85" class="text-gray-400 hover:text-white transition-colors duration-200">Migration Guide</a></li>
+                        <li><a href="https://github.com/php/php-src" class="text-gray-400 hover:text-white transition-colors duration-200">Source Code</a></li>
+                        <li><a href="https://thephp.foundation/" class="text-gray-400 hover:text-white transition-colors duration-200">The PHP Foundation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Community -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Community</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://php.internals.news/" class="text-gray-400 hover:text-white transition-colors duration-200">PHP Internals News</a></li>
+                        <li><a href="https://stackoverflow.com/questions/tagged/php" class="text-gray-400 hover:text-white transition-colors duration-200">Stack Overflow</a></li>
+                        <li><a href="https://www.reddit.com/r/PHP/" class="text-gray-400 hover:text-white transition-colors duration-200">Reddit</a></li>
+                        <li><a href="https://twitter.com/official_php" class="text-gray-400 hover:text-white transition-colors duration-200">Twitter / X</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    Copyright &copy; <span id="currentYear">2025</span> The PHP Group. All rights reserved.
+                </p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                     <!-- Placeholder for social icons -->
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="fixed bottom-8 right-8 bg-php-purple hover:bg-php-purple-dark text-white p-3 rounded-full shadow-lg transition-opacity duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 dark:focus:ring-offset-gray-900 focus:ring-php-purple-dark hidden" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        
+        // Check for saved theme or respect OS preference
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const savedTheme = localStorage.getItem('theme');
+        
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.add('light');
+        }
+        
+        // Update icon based on current theme
+        function updateThemeIcon() {
+            if (document.documentElement.classList.contains('dark')) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                document.documentElement.classList.remove('light');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                document.documentElement.classList.add('light');
+            }
+        }
+        
+        updateThemeIcon();
+        
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+        
+        // Language selector dropdown
+        const languageSelector = document.getElementById('languageSelector');
+        const languageDropdown = document.getElementById('languageDropdown');
+        
+        languageSelector.addEventListener('mouseenter', () => {
+            languageDropdown.classList.remove('hidden');
+        });
+        
+        languageSelector.addEventListener('mouseleave', (e) => {
+            // Add a small delay to allow moving to the dropdown
+            setTimeout(() => {
+                if (!languageDropdown.matches(':hover') && !languageSelector.matches(':hover')) {
+                    languageDropdown.classList.add('hidden');
+                }
+            }, 100);
+        });
+        
+        languageDropdown.addEventListener('mouseenter', () => {
+            languageDropdown.classList.remove('hidden');
+        });
+        
+        languageDropdown.addEventListener('mouseleave', () => {
+            languageDropdown.classList.add('hidden');
+        });
+        
+        // Scroll to top button
+        const scrollToTopButton = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopButton.classList.remove('hidden');
+            } else {
+                scrollToTopButton.classList.add('hidden');
+            }
+        });
+        
+        scrollToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Copy button functionality
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const targetId = button.getAttribute('data-target');
+                const targetElement = document.getElementById(targetId);
+                const code = targetElement.textContent;
+                const copyIcon = button.querySelector('.copy-icon');
+                const checkIcon = button.querySelector('.check-icon');
+                
+                navigator.clipboard.writeText(code).then(() => {
+                    // Show check icon
+                    copyIcon.classList.add('hidden');
+                    checkIcon.classList.remove('hidden');
+                    
+                    // Reset after 2 seconds
+                    setTimeout(() => {
+                        copyIcon.classList.remove('hidden');
+                        checkIcon.classList.add('hidden');
+                    }, 2000);
+                });
+            });
+        });
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
